@@ -1,0 +1,202 @@
+﻿<Window x:Class="GUI.View.AsignarTurnosView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:fa="http://schemas.fontawesome.io/icons/"
+        Title="Asignar Turnos" 
+        Height="481" Width="550"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="#F5F7FA"
+        Loaded="Window_Loaded">
+    <Window.Resources>
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Background">
+                <Setter.Value>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                        <GradientStop Color="#6366F1" Offset="0"/>
+                        <GradientStop Color="#8B5CF6" Offset="1"/>
+                    </LinearGradientBrush>
+                </Setter.Value>
+            </Setter>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="20,12"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="border"
+                                Background="{TemplateBinding Background}" 
+                                CornerRadius="10" 
+                                Padding="{TemplateBinding Padding}">
+                            <Border.Effect>
+                                <DropShadowEffect Color="#6366F1" Opacity="0.3" BlurRadius="15" ShadowDepth="0"/>
+                            </Border.Effect>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="border" Property="Effect">
+                                    <Setter.Value>
+                                        <DropShadowEffect Color="#6366F1" Opacity="0.5" BlurRadius="20" ShadowDepth="0"/>
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SecondaryButton" TargetType="Button">
+            <Setter Property="Background" Value="#E2E8F0"/>
+            <Setter Property="Foreground" Value="#475569"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Padding" Value="20,12"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" 
+                                CornerRadius="10" 
+                                Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#CBD5E1"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+    <Border Background="White" CornerRadius="20" Margin="20">
+        <Border.Effect>
+            <DropShadowEffect Color="#000000" Opacity="0.1" BlurRadius="20" ShadowDepth="0"/>
+        </Border.Effect>
+
+        <Grid Margin="30">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Encabezado -->
+            <StackPanel Grid.Row="0" Margin="0,0,0,30">
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                    <Border Background="#DBEAFE" CornerRadius="12" Width="50" Height="50" Padding="12">
+                        <fa:ImageAwesome Icon="CalendarCheckOutline" Foreground="#3B82F6"/>
+                    </Border>
+                    <StackPanel Margin="15,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="Asignar Turnos del Día" 
+                                   Foreground="#1E293B" 
+                                   FontSize="22" 
+                                   FontWeight="Bold"/>
+                        <TextBlock Text="Selecciona la fecha para generar turnos automáticos" 
+                                   Foreground="#64748B" 
+                                   FontSize="13" 
+                                   Margin="0,3,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+            </StackPanel>
+
+            <!-- Contenido -->
+            <StackPanel Grid.Row="1" VerticalAlignment="Center">
+                <TextBlock Text="Fecha del Día:" 
+                           Foreground="#475569" 
+                           FontSize="15" 
+                           FontWeight="SemiBold"
+                           Margin="0,0,0,12"/>
+
+                <Border BorderBrush="#E2E8F0" 
+                        BorderThickness="2" 
+                        CornerRadius="12"
+                        Background="#F8FAFC">
+                    <DatePicker x:Name="dpFechaAsignacion"
+                                BorderThickness="0"
+                                Background="Transparent"
+                                Padding="15"
+                                Height="50"
+                                FontSize="14"
+                                VerticalContentAlignment="Center">
+                        <DatePicker.Resources>
+                            <Style TargetType="DatePicker">
+                                <Setter Property="Foreground" Value="#1E293B"/>
+                            </Style>
+                        </DatePicker.Resources>
+                    </DatePicker>
+                </Border>
+
+                <Border Background="#EEF2FF" 
+                        CornerRadius="12" 
+                        Padding="15"
+                        Margin="0,20,0,0">
+                    <StackPanel>
+                        <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
+                            <fa:ImageAwesome Icon="InfoCircle" 
+                                           Width="16" 
+                                           Height="16" 
+                                           Foreground="#6366F1"
+                                           Margin="0,0,10,0"/>
+                            <TextBlock Text="Información" 
+                                       Foreground="#4F46E5" 
+                                       FontSize="14" 
+                                       FontWeight="Bold"/>
+                        </StackPanel>
+                        <TextBlock x:Name="txtInfo"
+                                   Text="Los turnos se asignarán automáticamente según el número de reservas pendientes para la fecha seleccionada."
+                                   Foreground="#64748B"
+                                   FontSize="13"
+                                   TextWrapping="Wrap"
+                                   LineHeight="20"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+
+            <!-- Botones -->
+            <Grid Grid.Row="2" Margin="0,30,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="15"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Button x:Name="btnCancelar"
+                        Grid.Column="0"
+                        Style="{StaticResource SecondaryButton}"
+                        Click="BtnCancelar_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <fa:ImageAwesome Icon="Times" 
+                                       Width="14" 
+                                       Height="14" 
+                                       Foreground="#475569"
+                                       Margin="0,0,8,0"/>
+                        <TextBlock Text="Cancelar"/>
+                    </StackPanel>
+                </Button>
+
+                <Button x:Name="btnAsignar"
+                        Grid.Column="2"
+                        Style="{StaticResource PrimaryButton}"
+                        Click="BtnAsignar_Click">
+                    <StackPanel Orientation="Horizontal">
+                        <fa:ImageAwesome Icon="Check" 
+                                       Width="14" 
+                                       Height="14" 
+                                       Foreground="White"
+                                       Margin="0,0,8,0"/>
+                        <TextBlock Text="Asignar Turnos"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
